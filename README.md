@@ -1,1 +1,7 @@
-Sistema em manutenção
+# Assistencia Tecnica
+
+Sistema serve para que os clientes possa monitorar os seus pertences em manutenção.
+A empresa ela cadastra o cliente e seu pertence, podendo fazer as alterações visiveis
+para o cliente.
+
+Sistema criado apenas para desktop.
