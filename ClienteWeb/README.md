@@ -1,18 +1,18 @@
 # Área do cliente
 
-Interface estática criada com HTML e CSS. Não há JavaScript nesta pasta. Os formulários e as informações do painel são uma base visual para a integração que será adicionada depois.
+Interface estática criada com HTML e CSS. Não há JavaScript nesta pasta. O painel mostra exemplos visuais e ainda não carrega informações da API.
 
 ## Páginas
 
-- index.html: acesso do cliente usando e-mail.
-- painel.html: acompanhamento de ordens, histórico de exemplo e formulário de nova solicitação.
+- index.html: acesso do cliente usando o e-mail cadastrado pela loja.
+- painel.html: acompanhamento do reparo, histórico de exemplo e etapas do conserto.
 - styles.css: estilos responsivos compartilhados.
 
-## Integração com a API existente
+## Fluxo previsto
 
-- O acesso indica POST /Cliente/login. A API atual recebe um objeto com email, mas responde apenas com uma mensagem genérica de sucesso. Para carregar as ordens do cliente com segurança, será necessário que o login também forneça uma identificação do cliente e uma sessão/token.
-- O acompanhamento pode usar GET /Problema/{idcliente}. Hoje a resposta contém Aparelho, Descricao, Valor e Status; ela não inclui o identificador nem a data da ordem.
-- O formulário de solicitação indica POST /Problema/criar. A ordem precisa ser associada a um ClienteId; o JavaScript poderá obter esse valor após a autenticação. A API também define data, status e valor na ordem, então alinhe o payload e os valores iniciais com o backend antes de conectar o envio.
+A loja registra a ordem de serviço quando recebe o aparelho e atualiza seu status. O cliente acessa este portal para acompanhar o andamento e consultar reparos anteriores. A tela do cliente não cria ordens de serviço.
 
-Os atributos data-endpoint e os nomes dos campos servem como referências para a integração futura. Os formulários ainda usam action=# e não enviam dados à API.
+Na integração futura, o login poderá chamar POST /Cliente/login e o painel poderá consultar GET /Problema/{idcliente}. Atualmente o login recebe apenas e-mail e retorna uma mensagem genérica, sem o identificador do cliente ou uma sessão/token. A consulta de ordens retorna Aparelho, Descricao, Valor e Status, sem ID nem data.
+
+As ordens continuam sendo criadas pela equipe da loja, usando o fluxo interno e a API correspondente. Os formulários de acesso ainda usam action=# como referência visual e não enviam dados.
 

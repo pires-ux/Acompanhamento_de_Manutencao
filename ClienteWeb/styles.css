@@ -47,7 +47,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .form-stack label, .field-group label { color: var(--ink); font-size: 12px; font-weight: 700; }
 .form-stack input, .field-group input, .field-group select, .field-group textarea { width: 100%; color: var(--ink); background: white; border: 1px solid #dce5e9; border-radius: 10px; transition: border-color .18s ease, box-shadow .18s ease; }
 .form-stack input, .field-group input, .field-group select { min-height: 48px; padding: 0 14px; }
-.field-group textarea { min-height: 115px; padding: 13px 14px; resize: vertical; }
 .form-stack input::placeholder, .field-group input::placeholder, .field-group textarea::placeholder { color: #9ba9b4; }
 .form-stack input:focus, .field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(22,135,126,.1); outline: none; }
 .button { min-height: 45px; display: inline-flex; justify-content: center; align-items: center; gap: 11px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 750; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
@@ -141,31 +140,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .checklist li div { display: grid; gap: 2px; padding-top: 2px; }
 .checklist strong { color: var(--ink); font-size: 10px; }
 .checklist small { color: var(--muted); font-size: 9px; }
-.request-section { display: grid; grid-template-columns: minmax(230px,.78fr) minmax(0,1.6fr); gap: 20px; margin-top: 22px; scroll-margin-top: 24px; }
-.request-intro { min-height: 100%; padding: 27px; color: white; background: var(--navy); border-radius: 15px; }
-.request-intro .eyebrow { color: #a7c4c4; }
-.request-intro h2 { max-width: 255px; margin: 13px 0 10px; color: white; font-size: 25px; font-weight: 720; letter-spacing: -.045em; line-height: 1.17; }
-.request-intro > p:not(.eyebrow) { margin: 0; color: #cfdae2; font-size: 12px; line-height: 1.65; }
-.request-note { display: flex; gap: 10px; margin-top: 34px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); }
-.request-note > span { color: #83cabc; font-size: 15px; }
-.request-note p { margin: 0; color: #b7c9d3; font-size: 10px; line-height: 1.6; }
-.request-form-card { padding: 25px; }
-.form-heading, .form-heading > div { display: flex; align-items: center; }
-.form-heading { justify-content: space-between; gap: 12px; margin-bottom: 21px; }
-.form-heading > div { gap: 9px; }
-.form-step { width: 27px; height: 27px; display: grid; place-items: center; color: var(--teal-dark); background: var(--teal-pale); border-radius: 8px; font-size: 9px; font-weight: 800; }
-.form-heading h3 { margin: 0; color: var(--navy); font-size: 15px; font-weight: 720; }
-.required-note { color: var(--muted); font-size: 9px; }
-.request-form { display: grid; gap: 16px; }
-.form-row { display: grid; grid-template-columns: 1.25fr .75fr; gap: 14px; }
-.field-group { display: grid; gap: 7px; }
-.field-group label span { color: #bc7144; }
-.field-group select { appearance: none; background-image: linear-gradient(45deg,transparent 50%,#788996 50%),linear-gradient(135deg,#788996 50%,transparent 50%); background-position: calc(100% - 17px) 20px,calc(100% - 12px) 20px; background-repeat: no-repeat; background-size: 5px 5px; color: #71818d; font-size: 11px; }
-.field-group input, .field-group textarea { font-size: 11px; }
-.field-hint { color: var(--muted); font-size: 9px; }
-.form-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 1px; padding-top: 16px; border-top: 1px solid var(--line); }
-.form-actions p { max-width: 260px; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
-.form-actions .button { min-height: 42px; flex: 0 0 auto; font-size: 11px; }
 .site-footer { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 clamp(24px,6vw,96px); color: var(--muted); background: white; border-top: 1px solid var(--line); font-size: 10px; }
 .footer-brand { color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: -.02em; }
 .site-footer a:last-child { color: var(--soft); }
@@ -194,9 +168,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .page-shell { width: min(640px,calc(100% - 32px)); padding: 31px 0 42px; }
   .dashboard-grid { grid-template-columns: 1fr; }
   .dashboard-aside { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .request-section { grid-template-columns: 1fr; }
-  .request-intro { min-height: auto; }
-  .request-note { margin-top: 20px; }
   .site-footer { padding-bottom: 58px; }
 }
 @media (max-width: 520px) {
@@ -239,11 +210,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .history-item .status-pill { min-height: 23px; padding: 0 7px; font-size: 9px; }
   .history-price { display: none; }
   .dashboard-aside { grid-template-columns: 1fr; }
-  .request-form-card { padding: 18px 15px; }
-  .form-row { grid-template-columns: 1fr; }
-  .required-note { font-size: 8px; }
-  .form-actions { align-items: flex-start; flex-direction: column; }
-  .form-actions .button { width: 100%; }
   .site-footer { min-height: 68px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding-right: 18px; padding-left: 18px; }
   .site-footer span { display: none; }
 }
@@ -251,4 +217,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
 
