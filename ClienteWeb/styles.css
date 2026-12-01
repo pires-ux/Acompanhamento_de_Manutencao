@@ -219,3 +219,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 
+.evaluation-section { display: grid; grid-template-columns: minmax(230px,.78fr) minmax(0,1.6fr); gap: 20px; margin-top: 22px; scroll-margin-top: 24px; }
+.evaluation-intro { padding: 27px; color: white; background: var(--navy); border-radius: 15px; }
+.evaluation-intro .eyebrow { color: #a7c4c4; }
+.evaluation-intro h2 { max-width: 270px; margin: 13px 0 10px; color: white; font-size: 25px; font-weight: 720; letter-spacing: -.045em; line-height: 1.17; }
+.evaluation-intro > p:not(.eyebrow) { margin: 0; color: #cfdae2; font-size: 12px; line-height: 1.65; }
+.evaluation-note { display: flex; gap: 10px; margin-top: 34px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); }
+.evaluation-note > span { color: #83cabc; font-size: 15px; }
+.evaluation-note p { margin: 0; color: #b7c9d3; font-size: 10px; line-height: 1.6; }
+.evaluation-form-card { padding: 25px; background: var(--paper); border: 1px solid #e8edef; border-radius: 15px; box-shadow: 0 5px 20px rgba(24,50,75,.035); }
+.evaluation-form { display: grid; gap: 16px; }
+.form-heading, .form-heading > div { display: flex; align-items: center; }
+.form-heading { justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+.form-heading > div { gap: 9px; }
+.form-step { width: 27px; height: 27px; display: grid; place-items: center; color: var(--teal-dark); background: var(--teal-pale); border-radius: 8px; font-size: 9px; font-weight: 800; }
+.form-heading h3 { margin: 0; color: var(--navy); font-size: 15px; font-weight: 720; }
+.required-note { color: var(--muted); font-size: 9px; }
+.form-row { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; }
+.field-group { display: grid; gap: 7px; }
+.field-group label { color: var(--ink); font-size: 12px; font-weight: 700; }
+.field-group label span { color: #bc7144; }
+.field-group input, .field-group select { min-height: 46px; padding: 0 14px; color: var(--ink); background: white; border: 1px solid #dce5e9; border-radius: 10px; font-size: 11px; }
+.field-group textarea { min-height: 110px; padding: 13px 14px; color: var(--ink); background: white; border: 1px solid #dce5e9; border-radius: 10px; font: inherit; font-size: 11px; resize: vertical; }
+.field-group input::placeholder, .field-group textarea::placeholder { color: #9ba9b4; }
+.field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(22,135,126,.1); outline: none; }
+.field-group select { color: #71818d; }
+.field-hint { color: var(--muted); font-size: 9px; }
+.form-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.form-actions p { max-width: 260px; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.form-actions .button { min-height: 42px; flex: 0 0 auto; font-size: 11px; }
+@media (max-width: 760px) {
+  .evaluation-section { grid-template-columns: 1fr; }
+  .evaluation-note { margin-top: 20px; }
+}
+@media (max-width: 520px) {
+  .evaluation-form-card { padding: 18px 15px; }
+  .form-row { grid-template-columns: 1fr; }
+  .required-note { font-size: 8px; }
+  .form-actions { align-items: flex-start; flex-direction: column; }
+  .form-actions .button { width: 100%; }
+}
+

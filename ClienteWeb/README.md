@@ -1,18 +1,20 @@
 # Área do cliente
 
-Interface estática criada com HTML e CSS. Não há JavaScript nesta pasta. O painel mostra exemplos visuais e ainda não carrega informações da API.
+Interface estática feita apenas com HTML e CSS. Não há JavaScript nesta pasta. O painel usa dados de exemplo; os formulários ainda não enviam dados.
 
 ## Páginas
 
-- index.html: acesso do cliente usando o e-mail cadastrado pela loja.
-- painel.html: acompanhamento do reparo, histórico de exemplo e etapas do conserto.
+- index.html: acesso do cliente e atalho para solicitar uma avaliação.
+- painel.html: consulta de solicitações, acompanhamento de status, histórico de serviços e pedido de nova avaliação.
 - styles.css: estilos responsivos compartilhados.
 
-## Fluxo previsto
+## Separação dos fluxos
 
-A loja registra a ordem de serviço quando recebe o aparelho e atualiza seu status. O cliente acessa este portal para acompanhar o andamento e consultar reparos anteriores. A tela do cliente não cria ordens de serviço.
+A equipe da assistência técnica cadastra clientes, registra ordens de serviço, atualiza status e consulta os atendimentos. O cliente consulta seus próprios atendimentos e pode enviar um pedido para avaliar um aparelho. Esse pedido não cria uma ordem de serviço nem define status ou orçamento; a equipe registra a OS no fluxo interno depois de receber o aparelho.
 
-Na integração futura, o login poderá chamar POST /Cliente/login e o painel poderá consultar GET /Problema/{idcliente}. Atualmente o login recebe apenas e-mail e retorna uma mensagem genérica, sem o identificador do cliente ou uma sessão/token. A consulta de ordens retorna Aparelho, Descricao, Valor e Status, sem ID nem data.
+A API atual tem POST /Problema/criar para criar uma ordem de serviço. Esse endpoint não deve ser usado como envio direto do formulário do cliente. Para receber pedidos de avaliação, será necessário adicionar uma rota própria na API e conectá-la com JavaScript.
 
-As ordens continuam sendo criadas pela equipe da loja, usando o fluxo interno e a API correspondente. Os formulários de acesso ainda usam action=# como referência visual e não enviam dados.
+O login atual, POST /Cliente/login, recebe e-mail e responde com uma mensagem genérica, sem ID do cliente ou sessão/token. A consulta GET /Problema/{idcliente} retorna Aparelho, Descricao, Valor e Status, sem ID nem data. Esses pontos precisam ser considerados para carregar os dados da conta.
+
+Os formulários usam action=# como marcador e ainda não enviam dados.
 

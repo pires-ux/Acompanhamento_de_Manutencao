@@ -4,42 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15324f">
-  <title>Área do cliente | Loja de conserto</title>
+  <title>Área do cliente | Assistência Técnica</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="login-page">
   <header class="site-header login-header">
-    <a class="brand" href="index.html" aria-label="Loja de conserto, página inicial">
-      <span class="brand-mark" aria-hidden="true">L</span>
-      <span class="brand-name">sua loja<span>conserto de aparelhos</span></span>
+    <a class="brand" href="index.html" aria-label="Área do cliente">
+      <span class="brand-mark" aria-hidden="true">AT</span>
+      <span class="brand-name">assistência técnica<span>área do cliente</span></span>
     </a>
     <a class="header-link" href="painel.html">Ver painel de exemplo <span aria-hidden="true">↗</span></a>
   </header>
   <main class="login-layout">
     <section class="login-intro">
       <span class="intro-kicker"><span class="live-dot"></span> ÁREA DO CLIENTE</span>
-      <h1>Acompanhe o conserto do seu aparelho.</h1>
-      <p class="intro-copy">Veja as atualizações do reparo e consulte os aparelhos que já passaram pela loja.</p>
+      <h1>Seus atendimentos, em um só lugar.</h1>
+      <p class="intro-copy">Consulte suas solicitações, acompanhe atualizações dos reparos e peça uma nova avaliação.</p>
       <div class="intro-benefits">
-        <div class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><span><strong>Acompanhe o reparo</strong><small>Confira em que etapa está o conserto.</small></span></div>
-        <div class="benefit"><span class="benefit-icon" aria-hidden="true">▤</span><span><strong>Consulte seus aparelhos</strong><small>Veja os atendimentos registrados pela loja.</small></span></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><span><strong>Acompanhe seus atendimentos</strong><small>Veja as atualizações registradas pela equipe.</small></span></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">▤</span><span><strong>Consulte seu histórico</strong><small>Encontre serviços feitos para seus aparelhos.</small></span></div>
       </div>
-      <p class="intro-footnote">Celulares e outros aparelhos, com cuidado.</p>
+      <p class="intro-footnote">Celulares e outros aparelhos.</p>
     </section>
     <section class="login-side" aria-labelledby="login-title">
       <div class="login-card">
         <div class="login-card-icon" aria-hidden="true">✳</div>
-        <p class="eyebrow">ÁREA DO CLIENTE</p>
-        <h2 id="login-title">Acesse seu acompanhamento</h2>
-        <p class="login-description">Informe o e-mail cadastrado pela loja quando recebeu seu aparelho.</p>
+        <p class="eyebrow">BEM-VINDO</p>
+        <h2 id="login-title">Acesse sua área</h2>
+        <p class="login-description">Informe o e-mail cadastrado no atendimento.</p>
         <form id="form-login" class="form-stack" action="#" method="post" data-endpoint="/Cliente/login">
           <label for="email">E-mail</label>
           <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
           <button class="button button-primary button-full" type="submit">Continuar <span aria-hidden="true">→</span></button>
         </form>
-        <p class="login-privacy">A loja registra o atendimento. Por aqui, você acompanha o andamento do conserto.</p>
+        <div class="login-divider"><span></span><small>ou</small><span></span></div>
+        <a class="button button-secondary button-full" href="painel.html#solicitar-avaliacao">Solicitar uma nova avaliação</a>
+        <p class="login-privacy">A equipe registra as ordens de serviço. Você usa esta área para consultar seus atendimentos e pedir avaliações.</p>
       </div>
-      <footer class="login-footer">Área do cliente · Conserto de celulares e outros aparelhos.</footer>
+      <footer class="login-footer">Assistência Técnica · Área do cliente.</footer>
     </section>
   </main>
 </body>
