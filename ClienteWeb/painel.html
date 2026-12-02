@@ -13,8 +13,9 @@
       <span class="brand-mark" aria-hidden="true">AT</span>
       <span class="brand-name">assistência técnica<span>área do cliente</span></span>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a class="nav-link nav-link-active" href="#acompanhamento">Solicitações</a>
+        <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link nav-link-active" href="#solicitacoes">Solicitações</a>
+      <a class="nav-link" href="#acompanhamento">Andamento</a>
       <a class="nav-link" href="#historico">Histórico</a>
       <a class="nav-link" href="#solicitar-avaliacao">Nova avaliação</a>
     </nav>
@@ -30,11 +31,29 @@
       <a class="button button-primary" href="#solicitar-avaliacao">Solicitar avaliação <span aria-hidden="true">→</span></a>
     </section>
     <p class="demo-banner"><span class="demo-banner-icon" aria-hidden="true">i</span>Esta tela contém informações de exemplo. Os dados reais serão carregados na integração.</p>
+    <section class="panel consultation-panel" id="solicitacoes" aria-labelledby="requests-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">CONSULTA DE SOLICITAÇÕES</p><h2 id="requests-title">Suas solicitações</h2></div>
+        <span class="example-label">Exemplos</span>
+      </div>
+      <div class="service-request-list">
+        <article class="service-request-item">
+          <span class="service-request-icon icon-computer" aria-hidden="true">⌘</span>
+          <div class="service-request-copy"><strong>Notebook Lenovo IdeaPad</strong><span>Verificação de falha ao iniciar</span></div>
+          <span class="status-pill status-progress"><span></span> Em diagnóstico</span>
+        </article>
+        <article class="service-request-item">
+          <span class="service-request-icon icon-mobile" aria-hidden="true">▯</span>
+          <div class="service-request-copy"><strong>Smartphone Samsung Galaxy</strong><span>Solicitação de avaliação</span></div>
+          <span class="status-pill status-new">Recebida</span>
+        </article>
+      </div>
+    </section>
     <div class="dashboard-grid">
       <div class="dashboard-main">
         <section class="panel active-order" id="acompanhamento" aria-labelledby="active-order-title">
           <div class="panel-heading">
-            <div><p class="eyebrow">SOLICITAÇÃO EM ANDAMENTO</p><h2 id="active-order-title">Aparelho em atendimento</h2></div>
+            <div><p class="eyebrow">ACOMPANHAMENTO DO REPARO</p><h2 id="active-order-title">Andamento do aparelho</h2></div>
             <span class="status-pill status-progress"><span></span> Em diagnóstico</span>
           </div>
           <div class="device-summary">
@@ -104,4 +123,5 @@
   <footer class="site-footer"><a class="footer-brand" href="index.html">assistência técnica</a><span>Área do cliente</span><a href="index.html">Voltar ao acesso</a></footer>
 </body>
 </html>
+
 
