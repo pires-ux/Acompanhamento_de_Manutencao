@@ -62,7 +62,7 @@ namespace AssistenciaApi.Repository
         public async Task<Cliente> Login(LoginClienteDTO login)
         {
             var resultado = await _context.Clientes.FirstOrDefaultAsync(c => c.Email == login.Email);
-            return resultado;
+            return resultado!;
         }
 
         public async Task<bool> VerificarEmail(string email)

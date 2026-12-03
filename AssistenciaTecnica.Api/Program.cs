@@ -66,6 +66,16 @@ namespace Api4
 
             builder.Services.AddScoped<TokenService>();
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("Frontend", policy =>
+                {
+                    policy.WithOrigins("http://localhost:5500")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             var app = builder.Build();
 
         
@@ -75,6 +85,8 @@ namespace Api4
             {
                 app.MapOpenApi();
             }
+
+            app.UseCors("Frontend");
 
             app.UseHttpsRedirection();
 

@@ -52,14 +52,15 @@ namespace Api4.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginClienteDTO login)
         {
+
             if (login == null || string.IsNullOrWhiteSpace(login.Email))
             {
                 return BadRequest("Informe um e-mail válido.");
             }
-
-            if (await _service.Login(login))
+            var cliente = await _service.Login(login);
+            if (cliente != null)
             {
-                return Ok("Conta localizada com sucesso.");
+                return Ok(cliente);
             }
 
             return Unauthorized("E-mail inválido.");

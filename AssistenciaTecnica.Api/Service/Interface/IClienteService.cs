@@ -15,7 +15,7 @@ namespace AssistenciaApi.Service.Interface
 
         public bool VerificarEmail(CriarClienteDto clienteGto);
 
-        public Task<bool> Login(LoginClienteDTO login);
+        public Task<ResponseClienteDTO> Login(LoginClienteDTO login);
 
     }
 }

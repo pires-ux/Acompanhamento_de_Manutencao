@@ -1,4 +1,5 @@
-﻿using AssistenciaApi.DTOs;
+﻿using AssistenciaApi;
+using AssistenciaApi.DTOs;
 using AssistenciaApi.Repository.Interface;
 using AssistenciaApi.Service.Interface;
 using BCrypt.Net;
@@ -10,10 +11,14 @@ namespace Api4
     public class ServiceCliente : IClienteService
     {
         private readonly IClienteRepository _repository;
+        private readonly ILogger<ServiceCliente> _log;
+        private readonly TokenService _token;
 
         List<Cliente> clientes = new List<Cliente>();
-        public ServiceCliente(IClienteRepository repository)
+        public ServiceCliente(IClienteRepository repository, ILogger<ServiceCliente> log, TokenService token)
         {
+            _token = token;
+            _log = log;
             _repository = repository;
         }
 
@@ -66,16 +71,23 @@ namespace Api4
             return false;
         }
 
-        public async Task<bool> Login(LoginClienteDTO login)
+        public async Task<ResponseClienteDTO> Login(LoginClienteDTO login)
         {
             Cliente cliente = await _repository.Login(login);
+            var token = _token.GetToken(cliente);
             if (cliente != null)
             {
-                return true;
+                _log.LogInformation("cliente encontrado");
+                return new ResponseClienteDTO
+                {
+                    Cliente = cliente,
+                    Token = token
+                };
             }
             else
             {
-                return false;
+                _log.LogDebug("cliente não encontrado");
+                return null!;
             }
         }
 

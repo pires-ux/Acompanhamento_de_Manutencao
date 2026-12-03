@@ -37,3 +37,11 @@ Content-Type: application/json
     "email": "adriano@email.com"
   }
 }
+
+###
+POST {{Api4_HostAddress}}/Cliente/login
+Content-type: application/json
+
+{
+    "email": "adriano@gmail.com"
+}

@@ -14,7 +14,7 @@ namespace AssistenciaApi
         {
             _configuration = configuration;
         }
-        protected string GetToken(Cliente cliente)
+        public string GetToken(Cliente cliente)
         {
             var claim = new[] { new Claim(ClaimTypes.Email, cliente.Email) };
 
