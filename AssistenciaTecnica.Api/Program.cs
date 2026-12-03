@@ -1,11 +1,15 @@
 
 using Api4.Controllers;
+using AssistenciaApi;
 using AssistenciaApi.Context;
 using AssistenciaApi.Repository;
 using AssistenciaApi.Repository.Interface;
 using AssistenciaApi.Service;
 using AssistenciaApi.Service.Interface;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace Api4
 {
@@ -16,6 +20,25 @@ namespace Api4
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)//
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(
+                            builder.Configuration["Jwt:Key"]!
+                        )
+                    ),
+
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
+                    ValidateLifetime = true
+                };
+            });
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -41,6 +64,8 @@ namespace Api4
 
             builder.Services.AddScoped<IFuncionarioRepository, FuncionarioRepository>();
 
+            builder.Services.AddScoped<TokenService>();
+
             var app = builder.Build();
 
         
@@ -52,6 +77,8 @@ namespace Api4
             }
 
             app.UseHttpsRedirection();
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 
