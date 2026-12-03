@@ -16,7 +16,10 @@ namespace AssistenciaApi
         }
         public string GetToken(Cliente cliente)
         {
-            var claim = new[] { new Claim(ClaimTypes.Email, cliente.Email) };
+            var claim = new[] { 
+                new Claim(ClaimTypes.Email, cliente.Email),
+                new Claim(ClaimTypes.NameIdentifier, cliente.Id.ToString())
+            };
 
             var chave = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
 

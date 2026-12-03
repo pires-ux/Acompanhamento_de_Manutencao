@@ -45,3 +45,7 @@ Content-type: application/json
 {
     "email": "adriano@gmail.com"
 }
+
+###
+GET {{Api4_HostAddress}}/Problema/Get
+Accept: application/json

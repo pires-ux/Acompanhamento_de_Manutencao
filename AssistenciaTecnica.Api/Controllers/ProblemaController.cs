@@ -1,6 +1,8 @@
 using Api4;
 using AssistenciaApi.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Api4.Controllers
 {
@@ -15,10 +17,12 @@ namespace Api4.Controllers
             _service = service;
         }
 
-        [HttpGet("{idcliente:int}")]
-        public async Task<IActionResult> Get(int idcliente)
+        [HttpGet("mostrar")]
+        [Authorize]
+        public async Task<IActionResult> Mostrar()
         {
-            var servicos = await _service.ClienteListar(idcliente);
+            var idcliente = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var servicos = await _service.ClienteListar(int.Parse(idcliente!));
             return Ok(servicos);
         }
 

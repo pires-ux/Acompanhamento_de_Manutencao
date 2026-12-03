@@ -34,9 +34,18 @@
       </div>
 
       <div class="product-list" id="produtos-lista" aria-live="polite">
-        <p class="products-empty-state" id="estado-vazio">
-          A lista de aparelhos será carregada aqui quando a página for conectada à API.
-        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>APARELHO</th>
+              <th>DESCRIÇÃO</th>
+              <th>VALOR</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="produtos-tabela">
+          </tbody>
+        </table>
       </div>
 
       <template id="produto-template">

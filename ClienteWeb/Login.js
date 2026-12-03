@@ -7,6 +7,8 @@ form.addEventListener('submit', async (event) => {
     const cliente = await Login(email);
     if(cliente !== null){
         window.location.href = 'Tela.html';
+        const token = cliente.token;
+        localStorage.setItem('cliente', token);
     }
 });
 
