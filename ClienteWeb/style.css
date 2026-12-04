@@ -737,3 +737,6 @@ textarea:focus-visible {
   }
 }
 
+td{
+  text-align: center;
+}
