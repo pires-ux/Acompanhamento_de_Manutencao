@@ -89,10 +89,10 @@ namespace AssistenciaFuncionarios.Service
                 PropertyNameCaseInsensitive = true
             };
             var result = JsonSerializer.Deserialize<Cliente>(ResponseJson, opções);
-            return result;
+            return result!;
         }
 
-        public  async Task<bool> CriarClienteComServico(CriarClienteComServicoDTO dados)
+        public  async Task<bool>  CriarClienteComServico(CriarClienteComServicoDTO dados)
         {
             string json = JsonSerializer.Serialize(dados);
             StringContent content = new StringContent(json, Encoding.UTF8, "application/json");

@@ -5,7 +5,7 @@ namespace AssistenciaApi.Service.Interface
 {
     public interface IClienteService
     {
-        public List<Cliente> Listar();
+        public List<ClienteDTO> Listar();
 
         public Cliente Mostrar(int id);
 

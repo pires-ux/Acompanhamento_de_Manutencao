@@ -8,10 +8,11 @@ namespace Api4.Controllers
     public class ClienteController : ControllerBase
     {
         private readonly ServiceCliente _service;
-
-        public ClienteController(ServiceCliente service)
+        private readonly ILogger<ClienteController> _log;
+        public ClienteController(ServiceCliente service, ILogger<ClienteController> log)
         {
             _service = service;
+            _log = log;
         }
 
         [HttpGet]
@@ -32,24 +33,27 @@ namespace Api4.Controllers
             return Ok(cliente);
         }
 
-        [HttpPost("CriarComServico")]
+        [HttpPost("CriarComServico")]//usado
         public async Task<IActionResult> CriarComServico([FromBody] CriarOrdemDeServicoDTO dados)
         {
             if (dados?.Cliente == null)
             {
+                _log.LogDebug("Nulo---------------------------------------------------");
                 return BadRequest("Os dados do cliente são obrigatórios.");
             }
 
             var cliente = await _service.Criar(dados);
             if (cliente == null)
             {
+                _log.LogDebug("email ou senha já cadastrado--------------------------------------------------------------");
                 return Conflict("E-mail ou telefone já cadastrado.");
             }
 
+            _log.LogInformation("feito----------------------------------------------------------");
             return Ok(cliente);
         }
 
-        [HttpPost("login")]
+        [HttpPost("login")]//usado
         public async Task<IActionResult> Login([FromBody] LoginClienteDTO login)
         {
 

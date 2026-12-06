@@ -23,18 +23,18 @@ POST {{Api4_HostAddress}}/Cliente/CriarComServico
 Content-Type: application/json
 
 {
-  "id": 1,
+  "id": 0,
   "aparelho": "Notebook Dell",
   "descrição": "Notebook não liga",
-  "data": "2026-10-04T14:30:00",
+  "data": "2026-12-05",
   "status": "Aguardando análise",
   "valor": 250.00,
   "clienteId": 1,
   "cliente": {
-    "id": 1,
-    "nome": "Adriano Silva",
-    "telefone": "14999999999",
-    "email": "adriano@email.com"
+    "id": 0,
+    "nome": "Adriano",
+    "telefone": "14889999999",
+    "email": "adriano3@email.com"
   }
 }
 

@@ -15,12 +15,6 @@ namespace AssistenciaApi.Repository
             _context = context;
         }
 
-        public async Task<OrdemDeServico?> Buscar(int id)
-        {
-            return await _context.OrdemDeServicos
-                .Include(x => x.Cliente)
-                .FirstOrDefaultAsync(x => x.Id == id);
-        }
 
         public async Task<List<ServicoMostraDto>> ClienteListar(int clienteId)
         {
@@ -42,21 +36,6 @@ namespace AssistenciaApi.Repository
             await _context.SaveChangesAsync();
         }
 
-        public async Task<List<ServicoFuncionarioDTO>> FuncionarioListar()
-        {
-            return await _context.OrdemDeServicos
-                .Select(x => new ServicoFuncionarioDTO
-                {
-                    Id = x.Id,
-                    Cliente = x.Cliente != null ? x.Cliente.Nome : "Cliente não encontrado",
-                    Aparelho = x.Aparelho,
-                    Valor = x.Valor,
-                    Data = DateOnly.FromDateTime(x.Data),
-                    Status = x.Status,
-                    Telefone = x.Cliente != null ? x.Cliente.Telefone : ""
-                })
-                .ToListAsync();
-        }
 
         public async Task<bool> AtualizarServico(AtualizarServicoDTO atualizar)
         {
