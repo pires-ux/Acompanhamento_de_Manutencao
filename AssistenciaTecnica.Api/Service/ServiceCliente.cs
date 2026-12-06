@@ -39,7 +39,7 @@ namespace Api4
             return _repository.Mostrar(id);
         }
 
-        public async Task<Cliente> Criar(CriarOrdemDeServicoDTO dados)
+        public async Task<Cliente_E_ServicoResponseDTO> Criar(CriarOrdemDeServicoDTO dados)
         {   
             if (await _repository.VerificarEmail(dados.Cliente.Email))
             {
@@ -49,14 +49,18 @@ namespace Api4
             {
                 return null!;
             }
-            _repository.Criar(dados);
+            var service = _repository.Criar(dados);
             LoginClienteDTO login = new LoginClienteDTO
             {
                 Email = dados.Cliente.Email
             };
 
             var clienteLogado = await _repository.Login(login);
-            return clienteLogado;
+            return new Cliente_E_ServicoResponseDTO
+            {
+                cliente = clienteLogado,
+                ordemDeServico = service
+            };
         }
 
         public bool VerificarTelefone(CriarClienteDto clienteGto)
@@ -81,27 +85,27 @@ namespace Api4
         public async Task<ResponseClienteDTO> Login(LoginClienteDTO login)
         {
             Cliente cliente = await _repository.Login(login);
-            ClienteDTO clienteDTO = new ClienteDTO
-            {
-                Id = cliente.Id,
-                Nome = cliente.Nome,
-                Email = cliente.Email,
-                Telefone = cliente.Telefone
-            };
-            if (cliente != null)
+            if (cliente == null)
             {
                 _log.LogDebug("cliente não encontrado");
                 return null!;
             }
 
-                var token = _token.GetToken(cliente!);
+
+            var token = _token.GetToken(cliente!);
             
-                _log.LogInformation("cliente encontrado");
-                return new ResponseClienteDTO
+            _log.LogInformation("cliente encontrado");
+            return new ResponseClienteDTO
+            {
+                Cliente = new ClienteDTO
                 {
-                    Cliente = clienteDTO,
-                    Token = token
-                };
+                    Id = cliente.Id,
+                    Nome = cliente.Nome,
+                    Email = cliente.Email,
+                    Telefone = cliente.Telefone
+                },
+                Token = token
+            };
 
         }
 

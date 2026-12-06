@@ -29,12 +29,12 @@ Content-Type: application/json
   "data": "2026-12-05",
   "status": "Aguardando análise",
   "valor": 250.00,
-  "clienteId": 1,
+  "clienteId": 0,
   "cliente": {
     "id": 0,
     "nome": "Adriano",
-    "telefone": "14889999999",
-    "email": "adriano3@email.com"
+    "telefone": "1489926999",
+    "email": "adriano022@gmail.com"
   }
 }
 
@@ -43,7 +43,7 @@ POST {{Api4_HostAddress}}/Cliente/login
 Content-type: application/json
 
 {
-    "email": "adriano@gmail.com"
+    "email": "adriano@email.com"
 }
 
 ###

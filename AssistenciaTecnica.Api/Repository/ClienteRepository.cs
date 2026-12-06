@@ -32,7 +32,7 @@ namespace AssistenciaApi.Repository
             return cliente;
         }
 
-        public void Criar(CriarOrdemDeServicoDTO dados)
+        public OrdemDeServico Criar(CriarOrdemDeServicoDTO dados)
         {
 
             var cliente = new Cliente
@@ -48,7 +48,7 @@ namespace AssistenciaApi.Repository
 
             var service = new OrdemDeServico
             {
-                ClienteId = 1,
+                ClienteId = cliente.Id,
                 Aparelho = dados.Aparelho,
                 Descrição = dados.Descrição,
                 Data = dados.Data,
@@ -61,12 +61,13 @@ namespace AssistenciaApi.Repository
             {
                 throw new Exception("Servico não criado------------------------------------");
             }
+            return service;
         }
 
         public async Task<Cliente> Login(LoginClienteDTO login)
         {
             var resultado = await _context.Clientes.FirstOrDefaultAsync(c => c.Email == login.Email);
-            return resultado!;
+            return resultado;
         }
 
         public async Task<bool> VerificarEmail(string email)

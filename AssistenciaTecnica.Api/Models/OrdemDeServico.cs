@@ -14,7 +14,6 @@
         public string Status { get; set; }
         public decimal Valor { get; set; }
         public int ClienteId { get; set; } 
-        public Cliente Cliente { get; set; }
 
         public OrdemDeServico(int id, string aparelho, string descrição, DateTime data, string status, decimal valor, int clienteid)
         {
