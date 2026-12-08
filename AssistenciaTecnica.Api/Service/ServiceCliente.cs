@@ -22,9 +22,16 @@ namespace Api4
             _repository = repository;
         }
 
-        public List<Cliente> Listar()
+        public List<ClienteDTO> Listar()
         {
-            return _repository.Listar();
+            var clientes = _repository.Listar();
+            return clientes.Select(c => new ClienteDTO
+            {
+                Id = c.Id,
+                Nome = c.Nome,
+                Telefone = c.Telefone,
+                Email = c.Email
+            }).ToList();
         }
 
         public Cliente Mostrar(int id)
@@ -32,24 +39,28 @@ namespace Api4
             return _repository.Mostrar(id);
         }
 
-        public async Task<Cliente> Criar(CriarOrdemDeServicoDTO dados)
+        public async Task<Cliente_E_ServicoResponseDTO> Criar(CriarOrdemDeServicoDTO dados)
         {   
             if (await _repository.VerificarEmail(dados.Cliente.Email))
             {
-                return null;
+                return null!;
             }
             if (await _repository.VerificarTelefone(dados.Cliente.Telefone))
             {
-                return null;
+                return null!;
             }
-            _repository.Criar(dados);
+            var service = _repository.Criar(dados);
             LoginClienteDTO login = new LoginClienteDTO
             {
                 Email = dados.Cliente.Email
             };
 
             var clienteLogado = await _repository.Login(login);
-            return clienteLogado;
+            return new Cliente_E_ServicoResponseDTO
+            {
+                cliente = clienteLogado,
+                ordemDeServico = service
+            };
         }
 
         public bool VerificarTelefone(CriarClienteDto clienteGto)
@@ -74,21 +85,28 @@ namespace Api4
         public async Task<ResponseClienteDTO> Login(LoginClienteDTO login)
         {
             Cliente cliente = await _repository.Login(login);
-            var token = _token.GetToken(cliente);
-            if (cliente != null)
-            {
-                _log.LogInformation("cliente encontrado");
-                return new ResponseClienteDTO
-                {
-                    Cliente = cliente,
-                    Token = token
-                };
-            }
-            else
+            if (cliente == null)
             {
                 _log.LogDebug("cliente não encontrado");
                 return null!;
             }
+
+
+            var token = _token.GetToken(cliente!);
+            
+            _log.LogInformation("cliente encontrado");
+            return new ResponseClienteDTO
+            {
+                Cliente = new ClienteDTO
+                {
+                    Id = cliente.Id,
+                    Nome = cliente.Nome,
+                    Email = cliente.Email,
+                    Telefone = cliente.Telefone
+                },
+                Token = token
+            };
+
         }
 
     }

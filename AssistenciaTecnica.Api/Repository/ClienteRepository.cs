@@ -3,6 +3,7 @@ using AssistenciaApi.Context;
 using AssistenciaApi.DTOs;
 using AssistenciaApi.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
+using Mysqlx;
 using ZstdSharp.Unsafe;
 
 namespace AssistenciaApi.Repository
@@ -27,29 +28,28 @@ namespace AssistenciaApi.Repository
 
         public Cliente Mostrar(int id)
         {
-            Cliente cliente = _context.Clientes.Find(id);
+            Cliente cliente = _context.Clientes.Find(id)!;
             return cliente;
         }
 
-        public void Criar(CriarOrdemDeServicoDTO dados)
+        public OrdemDeServico Criar(CriarOrdemDeServicoDTO dados)
         {
+
             var cliente = new Cliente
             {
                 Nome = dados.Cliente.Nome,
                 Email = dados.Cliente.Email,
                 Telefone = dados.Cliente.Telefone,
-                
             };
-            
+
             _context.Clientes.Add(cliente);
             _context.SaveChanges();
             var clientelogado = _context.Clientes.First(c => c.Email == cliente.Email);
 
             var service = new OrdemDeServico
             {
-                ClienteId = clientelogado.Id,
+                ClienteId = cliente.Id,
                 Aparelho = dados.Aparelho,
-                Cliente = clientelogado,
                 Descrição = dados.Descrição,
                 Data = dados.Data,
                 Status = dados.Status,
@@ -57,12 +57,17 @@ namespace AssistenciaApi.Repository
             };
             _context.OrdemDeServicos.Add(service);
             _context.SaveChanges();
+            if (!_context.OrdemDeServicos.Any(x => x.Id == service.Id))
+            {
+                throw new Exception("Servico não criado------------------------------------");
+            }
+            return service;
         }
 
         public async Task<Cliente> Login(LoginClienteDTO login)
         {
             var resultado = await _context.Clientes.FirstOrDefaultAsync(c => c.Email == login.Email);
-            return resultado!;
+            return resultado;
         }
 
         public async Task<bool> VerificarEmail(string email)

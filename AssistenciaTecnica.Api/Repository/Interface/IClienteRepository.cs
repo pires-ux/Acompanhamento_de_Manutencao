@@ -9,7 +9,7 @@ namespace AssistenciaApi.Repository.Interface
         
         public Cliente Mostrar(int id);
 
-        public void Criar(CriarOrdemDeServicoDTO dados);
+        public OrdemDeServico Criar(CriarOrdemDeServicoDTO dados);
 
         public Task<Cliente> Login(LoginClienteDTO login);
 

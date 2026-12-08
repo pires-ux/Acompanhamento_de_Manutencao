@@ -1,4 +1,6 @@
-﻿namespace AssistenciaApi.DTOs
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AssistenciaApi.DTOs
 {
     public class CriarClienteDto
     {
@@ -7,6 +9,7 @@
         public int Id { get; set; }
         public string Nome { get; set; }
         public string Telefone { get; set; }
+        [EmailAddress]
         public string Email { get; set; }
 
 

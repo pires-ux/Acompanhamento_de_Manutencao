@@ -11,13 +11,15 @@ namespace Api4.Controllers
     public class ProblemaController : ControllerBase
     {
         private readonly ServiceOrdem _service;
+        private readonly ILogger<ProblemaController> _log;
 
-        public ProblemaController(ServiceOrdem service)
+        public ProblemaController(ServiceOrdem service, ILogger<ProblemaController> log)
         {
             _service = service;
+            _log = log;
         }
 
-        [HttpGet("mostrar")]
+        [HttpGet("mostrar")]//usado
         [Authorize]
         public async Task<IActionResult> Mostrar()
         {
@@ -26,19 +28,8 @@ namespace Api4.Controllers
             return Ok(servicos);
         }
 
-        [HttpPost("criar")]
-        public async Task<IActionResult> Criar([FromBody] OrdemDeServico ordem)
-        {
-            if (ordem == null)
-            {
-                return BadRequest("Os dados da ordem são obrigatórios.");
-            }
 
-            await _service.Criar(ordem);
-            return Ok("Ordem criada com sucesso!");
-        }
-
-        [HttpPatch("Atualizar")]
+        [HttpPatch("Atualizar")]//usado
         public async Task<IActionResult> Atualizar([FromBody] AtualizarServicoDTO atualizar)
         {
             if (atualizar == null || atualizar.Id <= 0)
@@ -55,23 +46,6 @@ namespace Api4.Controllers
             return Ok("Serviço atualizado.");
         }
 
-        [HttpGet("Funcionario")]
-        public async Task<IActionResult> GetResult()
-        {
-            var servicos = await _service.FuncionarioListar();
-            return Ok(servicos);
-        }
 
-        [HttpGet("Buscar/{id:int}")]
-        public async Task<IActionResult> BuscarPorId(int id)
-        {
-            var servico = await _service.BuscarId(id);
-            if (servico == null)
-            {
-                return NotFound("Ordem de serviço não encontrada.");
-            }
-
-            return Ok(servico);
-        }
     }
 }
