@@ -1,0 +1,17 @@
+# Git
+.git/
+.gitignore
+
+# Build outputs
+**/bin/
+**/obj/
+
+# IDE and local settings
+.vs/
+.vscode/
+**/*.user
+**/*.suo
+
+# Local environment files and secrets
+.env
+.env.*
