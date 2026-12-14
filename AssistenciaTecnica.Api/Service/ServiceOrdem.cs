@@ -31,5 +31,9 @@ namespace Api4
             return _repository.AtualizarServico(atualizar);
         }
 
+        public Task<List<ServicoFuncionarioDTO>> FuncionarioListar()
+        {
+            return _repository.FuncionarioListar();
+        }
     }
 }

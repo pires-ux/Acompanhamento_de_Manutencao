@@ -56,6 +56,7 @@ namespace Api4.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginClienteDTO login)
         {
+            _log.LogInformation("Fazendo login-------------------------------------");
             try
             {
                 if (login == null || string.IsNullOrWhiteSpace(login.Email))
