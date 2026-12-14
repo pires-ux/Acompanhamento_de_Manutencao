@@ -21,10 +21,13 @@ async function Login(email){
         },
         body: JSON.stringify(email)
     });
-    var data = await response.json();
+    if (!response.ok) {
+    const erro = await response.text();
+    console.error("Erro do servidor:", erro);
+    return null;
+    }
 
-    console.log(data);
-
+    const data = await response.json();
     return data;
 }
 

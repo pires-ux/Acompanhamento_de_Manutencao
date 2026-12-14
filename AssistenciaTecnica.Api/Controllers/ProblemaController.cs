@@ -23,6 +23,7 @@ namespace Api4.Controllers
         [Authorize]
         public async Task<IActionResult> Mostrar()
         {
+            _log.LogInformation("mostrando serviços---------------------");
             var idcliente = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var servicos = await _service.ClienteListar(int.Parse(idcliente!));
             return Ok(servicos);
@@ -46,6 +47,11 @@ namespace Api4.Controllers
             return Ok("Serviço atualizado.");
         }
 
-
+        [HttpGet("Funcionario")]
+        public async Task<IActionResult> GetResult()
+        {
+            var servicos = await _service.FuncionarioListar();
+            return Ok(servicos);
+        }
     }
 }

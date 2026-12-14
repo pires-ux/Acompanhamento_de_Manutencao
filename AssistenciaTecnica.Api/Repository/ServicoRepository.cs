@@ -3,6 +3,7 @@ using AssistenciaApi.Context;
 using AssistenciaApi.DTOs;
 using AssistenciaApi.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AssistenciaApi.Repository
 {
@@ -52,6 +53,32 @@ namespace AssistenciaApi.Repository
 
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<List<ServicoFuncionarioDTO>> FuncionarioListar()
+        {
+            var servico = await _context.OrdemDeServicos
+                .ToListAsync();
+            List<ServicoFuncionarioDTO> mandar = new List<ServicoFuncionarioDTO>();
+            foreach(var item in servico)
+            {
+                var cliente = await _context.Clientes
+                    .FirstOrDefaultAsync(x => x.Id == item.ClienteId);
+                if (cliente != null)
+                {
+                    mandar.Add(new ServicoFuncionarioDTO
+                    {
+                        Id = item.Id,
+                        Cliente = cliente.Nome,
+                        Aparelho = item.Aparelho,
+                        Valor = item.Valor,
+                        Data = DateOnly.FromDateTime(item.Data),
+                        Status = item.Status,
+                        Telefone = cliente.Telefone
+                    });
+                }
+            }
+            return mandar;
         }
     }
 }
